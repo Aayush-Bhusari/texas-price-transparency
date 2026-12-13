@@ -1,0 +1,75 @@
+code_type,code,category,label
+MS-DRG,216,inpatient,Heart valve or major chest surgery with cardiac catheterization (with major complications)
+MS-DRG,460,inpatient,Spinal fusion except neck (without major complications)
+MS-DRG,470,inpatient,Hip or knee replacement (without major complications)
+MS-DRG,473,inpatient,Neck spinal fusion (without complications)
+MS-DRG,743,inpatient,Uterus and ovary surgery for non-cancer conditions (without complications)
+CPT,19120,surgery,Removal of breast lump
+CPT,29826,surgery,Shoulder arthroscopy with bone shaving
+CPT,29881,surgery,Knee arthroscopy with meniscus trimming
+CPT,42820,surgery,Tonsil and adenoid removal (under 12)
+CPT,43235,surgery,Upper GI endoscopy
+CPT,43239,surgery,Upper GI endoscopy with biopsy
+CPT,45378,surgery,Colonoscopy
+CPT,45380,surgery,Colonoscopy with biopsy
+CPT,45385,surgery,Colonoscopy with polyp removal
+CPT,45391,surgery,Colonoscopy with ultrasound
+CPT,47562,surgery,Gallbladder removal (laparoscopic)
+CPT,49505,surgery,Inguinal hernia repair
+CPT,55700,surgery,Prostate biopsy
+CPT,55866,surgery,Prostate removal (laparoscopic or robotic)
+CPT,59400,maternity,Vaginal delivery with routine pregnancy care
+CPT,59510,maternity,Cesarean delivery with routine pregnancy care
+CPT,59610,maternity,Vaginal delivery after previous cesarean
+CPT,62322,surgery,Lower back epidural injection
+CPT,62323,surgery,Lower back epidural injection with imaging guidance
+CPT,64483,surgery,Lower back nerve root injection with imaging guidance
+CPT,66821,surgery,Laser treatment after cataract surgery
+CPT,66984,surgery,Cataract removal with lens implant
+CPT,70450,imaging,CT scan of head without contrast
+CPT,70553,imaging,MRI of brain with and without contrast
+CPT,72110,imaging,X-ray of lower back (4 or more views)
+CPT,72148,imaging,MRI of lower back without contrast
+CPT,72193,imaging,CT scan of pelvis with contrast
+CPT,73721,imaging,MRI of knee or other leg joint without contrast
+CPT,74177,imaging,CT scan of abdomen and pelvis with contrast
+CPT,76700,imaging,Ultrasound of abdomen
+CPT,76805,imaging,Pregnancy ultrasound (after first trimester)
+CPT,76830,imaging,Transvaginal ultrasound
+CPT,77065,imaging,Diagnostic mammogram (one breast)
+CPT,77066,imaging,Diagnostic mammogram (both breasts)
+CPT,77067,imaging,Screening mammogram
+CPT,80048,lab,Basic metabolic blood panel
+CPT,80053,lab,Comprehensive metabolic blood panel
+CPT,80055,lab,Prenatal blood panel
+CPT,80061,lab,Cholesterol panel
+CPT,80069,lab,Kidney function panel
+CPT,80076,lab,Liver function panel
+CPT,81000,lab,Urine test (manual with microscope)
+CPT,81001,lab,Urine test (automated with microscope)
+CPT,81002,lab,Urine test (manual without microscope)
+CPT,81003,lab,Urine test (automated without microscope)
+CPT,84153,lab,PSA prostate blood test (total)
+CPT,84154,lab,PSA prostate blood test (free)
+CPT,84443,lab,Thyroid blood test (TSH)
+CPT,85025,lab,Complete blood count with differential
+CPT,85027,lab,Complete blood count
+CPT,85610,lab,Blood clotting time test (PT)
+CPT,85730,lab,Blood clotting time test (PTT)
+CPT,90832,therapy,Psychotherapy (30 minutes)
+CPT,90834,therapy,Psychotherapy (45 minutes)
+CPT,90837,therapy,Psychotherapy (60 minutes)
+CPT,90846,therapy,Family therapy without patient present
+CPT,90847,therapy,Family therapy with patient present
+CPT,90853,therapy,Group psychotherapy
+CPT,93000,imaging,Electrocardiogram (ECG)
+CPT,93452,surgery,Left heart catheterization
+CPT,95810,imaging,Overnight sleep study
+CPT,97110,therapy,Physical therapy exercises (15 minutes)
+CPT,99203,visit,New patient office visit (low complexity)
+CPT,99204,visit,New patient office visit (moderate complexity)
+CPT,99205,visit,New patient office visit (high complexity)
+CPT,99243,visit,Specialist consultation (low complexity)
+CPT,99244,visit,Specialist consultation (moderate complexity)
+CPT,99385,visit,Preventive checkup for new patient aged 18 to 39
+CPT,99386,visit,Preventive checkup for new patient aged 40 to 64

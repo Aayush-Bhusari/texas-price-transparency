@@ -1,0 +1,7 @@
+network,display_name,product_type
+blue_choice_ppo,Blue Choice PPO,PPO
+blue_essentials,Blue Essentials,HMO
+blue_advantage_hmo,Blue Advantage HMO,HMO
+myblue_health_hmo,MyBlue Health HMO,HMO
+blue_premier,Blue Premier,Other
+parplan,ParPlan,Other

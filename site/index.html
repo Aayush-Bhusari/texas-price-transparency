@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Same scan, same insurance, different price: BCBS Texas negotiated rates</title>
+  <meta name="description" content="What Blue Cross and Blue Shield of Texas pays hospitals, imaging centers, labs and doctors for 73 common procedures, and whether higher-priced hospitals are rated better.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Same scan, same insurance, very different price</h1>
+    <p class="lede">Blue Cross and Blue Shield of Texas must publish the prices it has agreed to pay every hospital, clinic, lab and doctor in its networks. The files are too large for anyone to open, so this project turns roughly 10 GB of them into plain answers for 73 common procedures, and checks whether paying more gets you a better-rated hospital.</p>
+    <div class="example" id="example"></div>
+    <dl class="stats" id="stats"></dl>
+  </header>
+
+  <section>
+    <h2>Three things to know</h2>
+    <div class="takeaways" id="takeaways"></div>
+  </section>
+
+  <section id="quality" hidden>
+    <h2>Do higher-priced hospitals have better quality ratings?</h2>
+    <p id="quality-answer" class="summary"></p>
+    <p id="quality-stats" class="muted"></p>
+    <h3>How expensive hospitals are, by Medicare star rating</h3>
+    <p class="muted small">1.00 means the typical Texas hospital price. 1.30 means 30% above typical, averaged across all the procedures a hospital has prices for.</p>
+    <div id="quality-chart"></div>
+    <h3>Highly rated and below the typical price</h3>
+    <p class="muted small">Hospitals rated 4 or 5 stars by Medicare that are paid at least 10% less than the typical Texas hospital price.</p>
+    <div class="value-groups" id="value-list"></div>
+    <p id="quality-coverage" class="muted small"></p>
+  </section>
+
+  <section>
+    <h2>How much more hospitals are paid</h2>
+    <p class="muted">The typical price paid to hospitals compared with the place that usually does the same work outside a hospital: imaging centers for scans, independent labs for lab tests and surgery centers for outpatient surgery. Imaging center prices already include the radiologist, while hospital prices do not, so the real gap for scans is even larger.</p>
+    <div class="controls">
+      <label>Insurance network <select id="finding-network"></select></label>
+      <span class="legend"><i class="key hospital"></i>Hospital <i class="key other"></i>Outside a hospital</span>
+    </div>
+    <div id="finding-chart"></div>
+  </section>
+
+  <section>
+    <h2>Look up a procedure</h2>
+    <div class="controls">
+      <label>Procedure <select id="procedure"></select></label>
+      <label>Insurance network <select id="network"></select></label>
+    </div>
+    <p id="summary" class="summary"></p>
+    <p id="procedure-note" class="muted small"></p>
+    <p class="muted small">Each bar shows where most prices fall in that area. The darker part holds the middle half, and the line marks the typical price.</p>
+    <div id="metro-chart"></div>
+    <div class="controls">
+      <label>Area for the lists below <select id="area"></select></label>
+    </div>
+    <div class="extremes">
+      <div><h3>Lowest prices</h3><ol id="lowest"></ol></div>
+      <div><h3>Highest prices</h3><ol id="highest"></ol></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you can do</h2>
+    <ul>
+      <li>Ask your doctor whether a scan or lab test can be done at an independent imaging center or lab instead of a hospital outpatient department.</li>
+      <li>A higher price is a weak sign of a better hospital. Check Medicare's hospital star ratings alongside price before a planned procedure.</li>
+      <li>If you have BCBS Texas, use the cost estimator in your member account before you book. It applies your own deductible and coinsurance.</li>
+      <li>On a high-deductible plan you pay roughly the full negotiated price until the deductible is met, so the differences on this page can come straight out of your pocket.</li>
+      <li>Employers that pay their own claims pay these rates directly, so these gaps show up in their health plan costs.</li>
+    </ul>
+  </section>
+
+  <section id="qa" hidden>
+    <h2>Questions answered by the agent</h2>
+    <p class="muted">Answers produced by an AI agent running on a self-hosted Gemma model. It queries the data with SQL and computes every number in code. Saved from a recorded run.</p>
+    <div id="qa-list"></div>
+  </section>
+
+  <section>
+    <h2>About the data</h2>
+    <h3>Words used on this page</h3>
+    <ul>
+      <li><strong>Negotiated price</strong>: the amount the insurer agreed in advance to pay a provider for a service.</li>
+      <li><strong>Typical price</strong>: the middle price. Half of providers are paid more and half are paid less.</li>
+      <li><strong>Hospital</strong>: a general acute care hospital. Rehabilitation, long-term care and psychiatric hospitals are left out of these comparisons because they do not normally provide outpatient scans, lab tests or surgery.</li>
+      <li><strong>Star rating</strong>: Medicare's overall hospital quality rating from 1 to 5 stars, based on deaths, readmissions, safety and patient experience.</li>
+      <li><strong>Provider</strong>: a hospital, clinic, lab or practice, counted once per tax ID.</li>
+    </ul>
+    <h3>Sources</h3>
+    <ul>
+      <li>Blue Cross and Blue Shield of Texas in-network rate files for six Texas networks, CMS schema 2.0, November 2026</li>
+      <li>CMS National Plan and Provider Enumeration System (NPPES), November 2026, for provider type, name and location</li>
+      <li>CMS Hospital General Information (Care Compare), for hospital star ratings</li>
+      <li>CMS Hospital Enrollments and Hospital Additional NPIs, November 2026, to link hospitals to their ratings</li>
+      <li>Census 2020 ZIP code tabulation area to county file and the OMB 2023 metro area list, for metro areas</li>
+    </ul>
+    <h3>How prices are compared</h3>
+    <ul>
+      <li>Only flat dollar prices are compared. Contracts paid as a percentage of charges or per day of stay are counted but left out of price figures.</li>
+      <li>Each procedure includes only places that normally perform it: hospitals for scans and hospital stays, hospitals and labs for lab tests, hospitals and surgery centers for surgery, and all providers for doctor visits and therapy.</li>
+      <li>Prices for part of a service, such as a scan without the reading, are left out so every price covers the whole service.</li>
+      <li>Each provider counts once per procedure at its typical price, and is placed in the metro where most of its clinicians practice. Areas need at least 10 providers to show a range.</li>
+      <li>A hospital's price index compares its price with the typical Texas hospital price for each procedure and network, then averages those ratios across procedures.</li>
+    </ul>
+    <h3>Limits</h3>
+    <ul>
+      <li>These are prices agreed between the insurer and providers, not what a patient pays out of pocket.</li>
+      <li>Star ratings measure overall hospital quality, not the quality of one specific procedure, and many small hospitals have no rating.</li>
+      <li>The quality comparison uses hospitals that match exactly one rated hospital. Systems that negotiate for many hospitals under one tax ID are left out of it; including them with an averaged rating gives a similar result. A hospital can also contract under more than one tax ID at different prices, so the same name can appear more than once in the price lists; the quality comparison uses each hospital's main contract, the one with the most prices.</li>
+      <li>One insurer, six Texas networks, one snapshot in time.</li>
+      <li>Many providers share the same standard price from a fee schedule, and price files can list services a provider never performs. That is why the price lists group providers by price instead of naming a single cheapest one.</li>
+      <li>Provider type and name come from the national registry. A tax ID that covers both a hospital and an outpatient center is counted as a hospital.</li>
+      <li>Prostate biopsy had no prices in any network and is not shown.</li>
+      <li>CPT codes are copyright of the American Medical Association. Procedure names on this page are plain-language descriptions written for this project.</li>
+    </ul>
+  </section>
+</main>
+<script src="app.js" type="module"></script>
+</body>
+</html>
