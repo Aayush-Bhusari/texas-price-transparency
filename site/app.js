@@ -11,6 +11,7 @@ const EXAMPLE_PROCEDURE = "74177";
 const ALL_TEXAS = "All Texas";
 const MIN_STAR_GROUP = 5;
 const MAX_SUGGESTIONS = 8;
+const FINDINGS_SHOWN = 10;
 const POPULAR = ["73721", "45378", "80053", "77067", "99203", "59400", "470"];
 const QA_FEATURED_KINDS = ["price", "comparison", "cheapest_network", "refuse", "sql"];
 
@@ -372,7 +373,9 @@ function renderExample(findings, networkName) {
       h("div", {}, h("div", { class: "figure-value" }, money(f.hospital_median)),
         h("div", { class: "figure-label" }, "typical price paid to a hospital, before the radiologist's fee")),
       h("div", {}, h("div", { class: "figure-value" }, money(f.other_median)),
-        h("div", { class: "figure-label" }, `typical all-in price at an ${f.compared_with.toLowerCase()}`))));
+        h("div", { class: "figure-label" }, `typical all-in price at an ${f.compared_with.toLowerCase()}`))),
+    h("p", { class: "example-note" },
+      `Same insurance, same scan. The hospital is paid ${times(f.ratio)} times as much.`));
 }
 
 function renderStats(meta) {
@@ -389,17 +392,18 @@ function renderTakeaways(findings, procedures) {
   const main = findings.filter((f) => f.network === DEFAULT_NETWORK);
   const ratios = (cats) => main.filter((f) => cats.includes(f.category)).map((f) => f.ratio);
   const scans = ratios(["imaging", "lab"]);
+  const surgery = ratios(["surgery"]);
   const spreadFor = (cls) => median(procedures
     .filter((p) => p.compare_class === cls)
     .map((p) => p.statewide.find((s) => s.network === DEFAULT_NETWORK)?.spread));
 
   const items = [
-    ["Where you go matters most",
-      `For a typical procedure, the highest-priced places in Texas are paid about ${times(spreadFor("institutional"))} times what the lowest-priced ones are, for the same service under the same plan.`],
-    ["Hospitals cost more",
-      `For the same scan or lab test, hospitals are typically paid ${times(Math.min(...scans))} to ${times(Math.max(...scans))} times what an imaging center or independent lab is paid.`],
-    ["Doctor visits barely vary",
-      `For office visits and therapy, the highest-paid doctors get only about ${times(spreadFor("professional"))} times what the lowest-paid do.`],
+    ["Prices vary widely between hospitals",
+      `For a typical procedure, the highest-priced facilities in Texas are paid about ${times(spreadFor("institutional"))} times what the lowest-priced ones are, for exactly the same service under the same insurance.`],
+    ["Hospitals are paid far more than other settings",
+      `For the same scan or lab test, hospitals are typically paid ${times(Math.min(...scans))} to ${times(Math.max(...scans))} times what an imaging center or independent lab is paid. Outpatient surgery costs ${times(Math.min(...surgery))} to ${times(Math.max(...surgery))} times more at a hospital than at a surgery center.`],
+    ["Doctor fees are nearly the same everywhere",
+      `For office visits and therapy, the highest-paid doctors get only about ${times(spreadFor("professional"))} times what the lowest-paid do, because most are paid from one standard fee list.`],
   ];
   $("#takeaways").replaceChildren(...items.map(([title, text]) =>
     h("div", { class: "takeaway" }, h("h3", {}, title), h("p", {}, text))));
@@ -451,7 +455,7 @@ function renderQuality(q) {
 
 function renderFindings(findings, network, onPick) {
   const rows = findings.filter((f) => f.network === network).sort((a, b) => b.ratio - a.ratio);
-  $("#finding-chart").replaceChildren(...rows.map((r) => clickable(
+  const row = (r) => clickable(
     h("div", { class: "pair" },
       h("div", { class: "pair-label" }, r.label, h("span", { class: "muted" }, `vs ${r.compared_with.toLowerCase()}`)),
       h("div", { class: "pair-bars" },
@@ -460,7 +464,16 @@ function renderFindings(findings, network, onPick) {
           h("span", {}, money(r.other_median)))),
       h("div", { class: "pair-ratio" }, `${times(r.ratio)}×`)),
     `Look up ${r.label}`,
-    () => onPick(r.code, network))));
+    () => onPick(r.code, network));
+  const toggle = $("#finding-toggle");
+  let all = false;
+  const draw = () => {
+    $("#finding-chart").replaceChildren(...(all ? rows : rows.slice(0, FINDINGS_SHOWN)).map(row));
+    toggle.hidden = rows.length <= FINDINGS_SHOWN;
+    toggle.textContent = all ? "Show fewer procedures" : `Show all ${rows.length} procedures`;
+  };
+  toggle.onclick = () => { all = !all; draw(); };
+  draw();
 }
 
 function qaCard(item, open) {

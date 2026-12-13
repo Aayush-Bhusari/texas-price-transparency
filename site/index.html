@@ -57,8 +57,50 @@
   </section>
 
   <section>
+    <h2>The data behind this</h2>
+    <p class="muted">Insurers must publish the prices they negotiate, but the files are too large for anyone to open. This project streams BCBS Texas's public files, cleans them, and joins them with the national provider registry, Census metro areas and Medicare hospital ratings. Every number on this page comes from that pipeline.</p>
+    <dl class="stats" id="stats"></dl>
+    <p class="small"><a href="https://github.com/Aayush-Bhusari/texas-price-transparency">Code, method and tests on GitHub</a></p>
+  </section>
+
+  <section>
     <h2>Three things to know</h2>
     <div class="takeaways" id="takeaways"></div>
+  </section>
+
+  <section>
+    <h2>How much more hospitals are paid</h2>
+    <div class="example" id="example"></div>
+    <p class="muted">The typical price paid to hospitals compared with the place that usually does the same work outside a hospital: imaging centers for scans, independent labs for lab tests and surgery centers for outpatient surgery. Imaging center prices already include the radiologist, while hospital prices do not, so the real gap for scans is even larger. Select a procedure to look it up.</p>
+    <div class="controls">
+      <label>Plan <select id="finding-network"></select></label>
+      <span class="legend"><i class="key hospital"></i>Hospital <i class="key other"></i>Outside a hospital</span>
+    </div>
+    <div id="finding-chart"></div>
+    <button id="finding-toggle" class="button" type="button" hidden></button>
+  </section>
+
+  <section id="quality" hidden>
+    <h2>Do higher-priced hospitals have better quality ratings?</h2>
+    <p id="quality-answer" class="summary"></p>
+    <p id="quality-stats" class="muted"></p>
+    <h3>How expensive hospitals are, by Medicare star rating</h3>
+    <p class="muted small">1.00 means the typical Texas hospital price. 1.30 means 30% above typical, averaged across all the procedures a hospital has prices for.</p>
+    <div id="quality-chart"></div>
+    <h3>Highly rated and below the typical price</h3>
+    <p class="muted small">Hospitals rated 4 or 5 stars by Medicare that are paid at least 10% less than the typical Texas hospital price.</p>
+    <div class="value-groups" id="value-list"></div>
+    <p id="quality-coverage" class="muted small"></p>
+  </section>
+
+  <section id="qa" hidden>
+    <h2>Questions answered by an AI assistant</h2>
+    <p class="muted">An AI assistant (Google's open Gemma model, run on our own server) answered test questions by looking up the same data this page uses. Click a question to see its answer.</p>
+    <p id="qa-score" class="qa-score"></p>
+    <p id="qa-note" class="muted small"></p>
+    <div id="qa-list"></div>
+    <div id="qa-more" hidden></div>
+    <button id="qa-toggle" class="button" type="button" hidden></button>
   </section>
 
   <section>
@@ -68,55 +110,11 @@
       <li>Before a planned procedure, use the cost estimator in your BCBS Texas member account. It applies your own deductible and coinsurance.</li>
       <li>A higher price is a weak sign of a better hospital. Check Medicare's hospital star ratings too.</li>
       <li>On a high-deductible plan you pay roughly the full price until the deductible is met, so these differences can come straight out of your pocket.</li>
+      <li>Employers that pay their own claims pay these rates directly, so these gaps show up in their health plan costs.</li>
     </ul>
   </section>
 
-  <section>
-    <h2>How this was built</h2>
-    <p class="muted">Insurers must publish the prices they negotiate, but the files are too large for anyone to open.
-    This project streams BCBS Texas's public files, cleans them, and joins them with the national provider registry,
-    Census metro areas and Medicare hospital ratings. Every number on this page comes from that pipeline.</p>
-    <dl class="stats" id="stats"></dl>
-    <p class="small"><a href="https://github.com/Aayush-Bhusari/texas-price-transparency">Code, method and tests on GitHub</a></p>
-  </section>
-
   <section class="more">
-    <h2>Go deeper</h2>
-
-    <details>
-      <summary>How much more hospitals are paid than other places</summary>
-      <div class="example" id="example"></div>
-      <p class="muted">The typical price paid to hospitals compared with the place that usually does the same work outside a hospital: imaging centers for scans, independent labs for lab tests and surgery centers for outpatient surgery. Imaging center prices already include the radiologist, while hospital prices do not, so the real gap for scans is even larger. Select a procedure to look it up.</p>
-      <div class="controls">
-        <label>Plan <select id="finding-network"></select></label>
-        <span class="legend"><i class="key hospital"></i>Hospital <i class="key other"></i>Outside a hospital</span>
-      </div>
-      <div id="finding-chart"></div>
-    </details>
-
-    <details id="quality" hidden>
-      <summary>Do higher-priced hospitals have better quality ratings?</summary>
-      <p id="quality-answer" class="summary"></p>
-      <p id="quality-stats" class="muted"></p>
-      <h3>How expensive hospitals are, by Medicare star rating</h3>
-      <p class="muted small">1.00 means the typical Texas hospital price. 1.30 means 30% above typical, averaged across all the procedures a hospital has prices for.</p>
-      <div id="quality-chart"></div>
-      <h3>Highly rated and below the typical price</h3>
-      <p class="muted small">Hospitals rated 4 or 5 stars by Medicare that are paid at least 10% less than the typical Texas hospital price.</p>
-      <div class="value-groups" id="value-list"></div>
-      <p id="quality-coverage" class="muted small"></p>
-    </details>
-
-    <details id="qa" hidden>
-      <summary>Questions answered by an AI assistant</summary>
-      <p class="muted">An AI assistant (Google's open Gemma model, run on our own server) answered test questions by looking up the same data this page uses.</p>
-      <p id="qa-score" class="qa-score"></p>
-      <p id="qa-note" class="muted small"></p>
-      <div id="qa-list"></div>
-      <div id="qa-more" hidden></div>
-      <button id="qa-toggle" class="button" type="button" hidden></button>
-    </details>
-
     <details>
       <summary>About the data</summary>
       <h3>Words used on this page</h3>

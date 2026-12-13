@@ -147,15 +147,16 @@ details[open] > summary::after { content: "\2212"; }
 .takeaway h3 { margin-top: 0; font-size: 1.05rem; }
 .takeaway p { margin: 0; color: var(--muted); }
 
-.example { margin: 8px 0 24px; }
+.example { margin: 8px 0 32px; }
+.example-note { font-size: 1.15rem; margin: 24px 0 0; }
 .example-title { font-weight: 500; margin: 0 0 16px; }
 .figures { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 720px; }
-.figure-value { font-size: 2.5rem; font-weight: 600; line-height: 1.1; }
+.figure-value { font-size: 3.25rem; font-weight: 600; line-height: 1.1; }
 .figure-label { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
 
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 8px 0 0; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 32px 0 20px; }
 .stats div { display: flex; flex-direction: column; gap: 4px; }
-.stats dd { order: -1; margin: 0; font-size: 1.2rem; font-weight: 600; line-height: 1.2; }
+.stats dd { order: -1; margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
 .stats dt { color: var(--muted); font-size: 0.85rem; }
 
 .star-row { display: grid; grid-template-columns: 150px 1fr 190px; gap: 20px; align-items: center; padding: 8px 0; }
@@ -195,4 +196,4 @@ details[open] > summary::after { content: "\2212"; }
   .pair-ratio { text-align: left; }
 }
 a { color: var(--text); text-underline-offset: 3px; }
-.stats { margin-top: 28px; }
+.more { margin-top: 64px; }
