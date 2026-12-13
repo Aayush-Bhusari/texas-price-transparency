@@ -13,7 +13,7 @@
   ],
   "rated_hospitals": 87,
   "rho_single_hospital": 0.286,
-  "rho_all_rated": 0.245,
-  "rho_within_metro": 0.104,
-  "site_data_sha256": "d98c5ddafc02717d806b70e0e558cce94e4c3d4f909de4d22cfa3c3446818eb2"
+  "rho_all_rated": 0.246,
+  "rho_within_metro": 0.105,
+  "site_data_sha256": "99b46003f98fb8dfbcb5558b365fdac48a5e0a7de9d83583cc91cde157c9f8a2"
 }
