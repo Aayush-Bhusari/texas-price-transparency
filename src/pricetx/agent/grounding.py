@@ -49,3 +49,9 @@ def check(answer: str, evidence: Iterable[str]) -> Grounding:
     supported = tuple(t for t in tokens if _is_supported(t, known))
     unsupported = tuple(t for t in tokens if not _is_supported(t, known))
     return Grounding(supported, unsupported)
+
+
+def mentions(text: str, value: float) -> bool:
+    """True when some number in the text equals value after correct rounding."""
+    target = {Decimal(str(value))}
+    return any(_is_supported(t, target) for t in find_numbers(_LIST_MARKER.sub("", text)))

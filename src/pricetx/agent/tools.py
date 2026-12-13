@@ -25,6 +25,7 @@ from pricetx.export import BASE, MIN_RANGE, STATS
 from pricetx.sqlutil import rows
 
 ALL_TEXAS = "All Texas"
+READ_ONLY_CONFIG: dict[str, str | int | bool] = {"enable_external_access": False, "threads": 2, "memory_limit": "2GB"}
 MAX_ROWS = 50
 SQL_TIMEOUT_SECONDS = 20
 NOTE = "Negotiated rates in US dollars that BCBS Texas pays providers; not what a patient pays out of pocket."
@@ -86,17 +87,19 @@ def _norm_code(code: Any) -> str:
     return (text.lstrip("0") or "0") if text.isdigit() else text
 
 
+def connect_read_only(warehouse: Path) -> duckdb.DuckDBPyConnection:
+    """Read-only with no file access. Every agent-side connection uses these exact settings, because DuckDB
+    refuses a second connection to the same file with different settings in the same process."""
+    return duckdb.connect(str(warehouse), read_only=True, config=dict(READ_ONLY_CONFIG))
+
+
 class Toolbox:
     """Holds one read-only connection; use as a context manager."""
 
     def __init__(self, warehouse: Path) -> None:
         if not warehouse.exists():
             raise FileNotFoundError(f"warehouse not found: {warehouse}")
-        self.con = duckdb.connect(
-            str(warehouse),
-            read_only=True,
-            config={"enable_external_access": False, "threads": 2, "memory_limit": "2GB"},
-        )
+        self.con = connect_read_only(warehouse)
         self.con.execute("SET lock_configuration = true")
         self.procedures = rows(
             self.con,
