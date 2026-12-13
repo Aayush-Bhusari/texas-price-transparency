@@ -1,0 +1,19 @@
+{
+  "networks": 6,
+  "rate_rows": 24898816,
+  "orphan_provider_groups": 0,
+  "businesses": 52347,
+  "businesses_in_texas": 50241,
+  "hospitals": 415,
+  "fact_rows": 8854118,
+  "comparisons": 230,
+  "ct_abdomen_pelvis_ppo": [
+    1764.15,
+    260.76
+  ],
+  "rated_hospitals": 87,
+  "rho_single_hospital": 0.286,
+  "rho_all_rated": 0.245,
+  "rho_within_metro": 0.104,
+  "site_data_sha256": "d98c5ddafc02717d806b70e0e558cce94e4c3d4f909de4d22cfa3c3446818eb2"
+}
