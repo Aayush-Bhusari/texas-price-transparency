@@ -195,6 +195,8 @@ def _site_view(report: dict[str, Any]) -> dict[str, Any]:
         **{k: report[k] for k in keep},
         "items": [
             {
+                "id": r["id"],
+                "kind": r["kind"],
                 "question": r["question"],
                 "answer": r["answer"],
                 "passed": r["passed"],

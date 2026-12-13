@@ -24,6 +24,43 @@
     <div class="takeaways" id="takeaways"></div>
   </section>
 
+  <section id="lookup">
+    <h2>Look up a procedure</h2>
+    <div class="controls">
+      <label>Procedure
+        <input id="procedure" type="search" list="procedure-options" autocomplete="off" spellcheck="false" placeholder="Type to search, for example MRI">
+      </label>
+      <datalist id="procedure-options"></datalist>
+      <label>Insurance network <select id="network"></select></label>
+    </div>
+    <p id="summary" class="summary"></p>
+    <p id="procedure-note" class="muted small"></p>
+    <p class="muted small">Each bar shows where most prices fall in that area. The darker part holds the middle half, and the line marks the typical price. Select an area to see its networks and price lists below.</p>
+    <div id="metro-chart"></div>
+
+    <h3>Same procedure, different networks</h3>
+    <div class="controls">
+      <label>Area <select id="area"></select></label>
+    </div>
+    <p class="muted small">Typical price for each BCBS Texas network in this area. Select a network to see its prices above.</p>
+    <div id="network-chart"></div>
+
+    <div class="extremes">
+      <div><h3>Lowest prices</h3><ol id="lowest"></ol></div>
+      <div><h3>Highest prices</h3><ol id="highest"></ol></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How much more hospitals are paid</h2>
+    <p class="muted">The typical price paid to hospitals compared with the place that usually does the same work outside a hospital: imaging centers for scans, independent labs for lab tests and surgery centers for outpatient surgery. Imaging center prices already include the radiologist, while hospital prices do not, so the real gap for scans is even larger. Select a procedure to look it up.</p>
+    <div class="controls">
+      <label>Insurance network <select id="finding-network"></select></label>
+      <span class="legend"><i class="key hospital"></i>Hospital <i class="key other"></i>Outside a hospital</span>
+    </div>
+    <div id="finding-chart"></div>
+  </section>
+
   <section id="quality" hidden>
     <h2>Do higher-priced hospitals have better quality ratings?</h2>
     <p id="quality-answer" class="summary"></p>
@@ -37,33 +74,14 @@
     <p id="quality-coverage" class="muted small"></p>
   </section>
 
-  <section>
-    <h2>How much more hospitals are paid</h2>
-    <p class="muted">The typical price paid to hospitals compared with the place that usually does the same work outside a hospital: imaging centers for scans, independent labs for lab tests and surgery centers for outpatient surgery. Imaging center prices already include the radiologist, while hospital prices do not, so the real gap for scans is even larger.</p>
-    <div class="controls">
-      <label>Insurance network <select id="finding-network"></select></label>
-      <span class="legend"><i class="key hospital"></i>Hospital <i class="key other"></i>Outside a hospital</span>
-    </div>
-    <div id="finding-chart"></div>
-  </section>
-
-  <section>
-    <h2>Look up a procedure</h2>
-    <div class="controls">
-      <label>Procedure <select id="procedure"></select></label>
-      <label>Insurance network <select id="network"></select></label>
-    </div>
-    <p id="summary" class="summary"></p>
-    <p id="procedure-note" class="muted small"></p>
-    <p class="muted small">Each bar shows where most prices fall in that area. The darker part holds the middle half, and the line marks the typical price.</p>
-    <div id="metro-chart"></div>
-    <div class="controls">
-      <label>Area for the lists below <select id="area"></select></label>
-    </div>
-    <div class="extremes">
-      <div><h3>Lowest prices</h3><ol id="lowest"></ol></div>
-      <div><h3>Highest prices</h3><ol id="highest"></ol></div>
-    </div>
+  <section id="qa" hidden>
+    <h2>Questions answered by an AI assistant</h2>
+    <p class="muted">An AI assistant (Google's open Gemma model, run on our own server) answered test questions by looking up the same data this page uses.</p>
+    <p id="qa-score" class="qa-score"></p>
+    <p id="qa-note" class="muted small"></p>
+    <div id="qa-list"></div>
+    <div id="qa-more" hidden></div>
+    <button id="qa-toggle" class="button" type="button" hidden></button>
   </section>
 
   <section>
@@ -75,13 +93,6 @@
       <li>On a high-deductible plan you pay roughly the full negotiated price until the deductible is met, so the differences on this page can come straight out of your pocket.</li>
       <li>Employers that pay their own claims pay these rates directly, so these gaps show up in their health plan costs.</li>
     </ul>
-  </section>
-
-  <section id="qa" hidden>
-    <h2>Questions answered by an AI assistant</h2>
-    <p class="muted">An AI assistant (Google's open Gemma model, run on our own server) answered 25 test questions by looking up the same data this page uses.</p>
-    <p id="qa-score" class="muted"></p>
-    <div id="qa-list"></div>
   </section>
 
   <section>

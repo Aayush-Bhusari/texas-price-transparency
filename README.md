@@ -39,7 +39,7 @@ For a planned, non-emergency procedure (an MRI, a colonoscopy, lab work), ask yo
 Real. About **10 GB compressed (about 36 GB of raw JSON)** from BCBS Texas's public files, dated November 16, 2026: **24.9 million price records** across 6 networks, about **52,000 providers** and **415 hospitals**, joined with the national provider registry, Census metro areas and Medicare hospital ratings. Every finding uses this real data.
 
 **Can the AI assistant make things up?**
-It is built so it cannot get away with it. The assistant (Google's open Gemma model, running on my own server) can only look things up through three tools. Code then checks that **every number in its answer appears in the data it looked up**; if not, it must rewrite, and a second failure marks the answer wrong. It is tested on 25 questions whose correct answers come straight from the published numbers (the bar is 23 of 25). In the first run it answered **all 18 questions it reached correctly**, before the server ran out of memory. No AI runs on the website.
+It is built so it cannot get away with it. The assistant (Google's open Gemma model, running on my own server) can only look things up through three tools. Code then checks that **every number in its answer appears in the data it looked up**; if not, it must rewrite, and a second failure marks the answer wrong. It is tested on 25 questions whose correct answers come straight from the published numbers (the bar is 23 of 25). It answered **22 of 25 correctly**, below the bar. No AI runs on the website.
 
 **Was any made-up data used?**
 None in the findings. Some automated tests use small hand-written stand-ins (for example, a scripted fake AI reply that checks the code handles it correctly). Each of those files says so at the top.
@@ -86,3 +86,15 @@ Data traps handled: percentage-based and per-day prices kept separate from dolla
 ## Sources
 
 CMS Transparency in Coverage files (BCBS Texas), NPPES national provider registry, Census 2020 ZIP-to-county relationship file, OMB 2023 metro definitions, Medicare Hospital Compare.
+
+## Skills this project uses
+
+- **Data engineering:** streaming about 36 GB of JSON with around 300 MB of memory, Parquet files, a DuckDB warehouse, and builds that give the same result every time.
+- **Data cleaning:** spotting and fixing messy real-world data (fake fee-list prices, person names in place of business names, hospitals under several tax IDs).
+- **Statistics:** percentiles, a hospital price index, and rank correlation with confidence intervals.
+- **AI agents:** a language model that decides which tool to call (procedure search, price lookup, read-only SQL), checks its own answers against the data, rewrites when a number is not supported, and is scored on a 25-question test.
+- **Self-hosted AI:** an open model (Gemma via Ollama) running on my own cloud server, with no paid AI services.
+- **Software engineering:** a Python package with a command-line tool; unit, integration and characterization tests; test-driven development; linting and type checks; GitHub Actions CI.
+- **Security:** a read-only database, SQL locked down (no file access, time limit, row limit), and a static website with nothing to attack.
+- **Web:** an interactive static site with search, clickable charts, shareable links, dark mode and phone support.
+- **Communication:** turning 10 GB of unreadable files into plain-English answers.

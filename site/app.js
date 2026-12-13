@@ -1,4 +1,4 @@
-// Renders the site from the JSON files exported by pipeline/export.py.
+// Renders the site from the JSON files exported by `pricetx export` (and `pricetx eval` for the Q&A).
 // Headline numbers and takeaways are computed from the data, never typed in by hand.
 // All data text goes in through textContent (never innerHTML), so file contents cannot inject markup.
 
@@ -10,6 +10,7 @@ const DEFAULT_NETWORK = "blue_choice_ppo";
 const EXAMPLE_PROCEDURE = "74177";
 const ALL_TEXAS = "All Texas";
 const MIN_STAR_GROUP = 5;
+const QA_FEATURED_KINDS = ["price", "comparison", "cheapest_network", "refuse", "sql"];
 
 const SHORT_METRO = {
   "Dallas-Fort Worth-Arlington, TX": "Dallas-Fort Worth",
@@ -34,11 +35,14 @@ const WHO = {
 
 const NOTES = {
   inpatient: "A whole hospital stay paid as one flat amount. Contracts paid per day of stay are left out because they cannot be compared with a flat price.",
-  imaging: "Hospital prices only. Imaging centers charge one all-in price instead, so they are compared in the section above.",
+  imaging: "Hospital prices only. Imaging centers charge one all-in price instead, so they are compared in the section further down.",
   lab: "Prices paid to hospitals and independent labs.",
   surgery: "Prices paid to hospitals and surgery centers for the facility. The surgeon is paid separately.",
   maternity: "Hospital prices for the delivery. The obstetrician is paid separately.",
 };
+
+// What the visitor is looking at; kept in the address bar so a view can be shared as a link.
+const state = { code: EXAMPLE_PROCEDURE, network: DEFAULT_NETWORK, area: ALL_TEXAS };
 
 const cache = new Map();
 function load(path) {
@@ -62,6 +66,22 @@ function h(tag, props = {}, ...kids) {
   return node;
 }
 
+// Makes a row act like a button: mouse, Enter and Space all work, and it shows keyboard focus.
+function clickable(node, label, onSelect) {
+  node.classList.add("clickable");
+  node.setAttribute("role", "button");
+  node.setAttribute("tabindex", "0");
+  node.setAttribute("aria-label", label);
+  node.addEventListener("click", onSelect);
+  node.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onSelect();
+    }
+  });
+  return node;
+}
+
 function median(values) {
   const s = values.filter(Number.isFinite).sort((a, b) => a - b);
   if (!s.length) return NaN;
@@ -72,6 +92,18 @@ function median(values) {
 function fillSelect(select, options, value) {
   select.replaceChildren(...options.map(([v, label]) => h("option", { value: v }, label)));
   if (options.some(([v]) => v === value)) select.value = value;
+}
+
+function readHash(procedures, networks, areas) {
+  const params = new URLSearchParams(location.hash.slice(1));
+  if (procedures.some((p) => p.code === params.get("procedure"))) state.code = params.get("procedure");
+  if (networks.has(params.get("network"))) state.network = params.get("network");
+  if (areas.includes(params.get("area"))) state.area = params.get("area");
+}
+
+function writeHash() {
+  const params = new URLSearchParams({ procedure: state.code, network: state.network, area: state.area });
+  history.replaceState(null, "", `#${params}`);
 }
 
 function renderExample(findings, networkName) {
@@ -164,40 +196,68 @@ function renderQuality(q) {
   $("#quality").hidden = false;
 }
 
-function renderFindings(findings, network) {
+function renderFindings(findings, network, onPick) {
   const rows = findings.filter((f) => f.network === network).sort((a, b) => b.ratio - a.ratio);
-  $("#finding-chart").replaceChildren(...rows.map((r) => h("div", { class: "pair" },
-    h("div", { class: "pair-label" }, r.label, h("span", { class: "muted" }, `vs ${r.compared_with.toLowerCase()}`)),
-    h("div", { class: "pair-bars" },
-      h("div", { class: "bar hospital", style: { width: "100%" } }, h("span", {}, money(r.hospital_median))),
-      h("div", { class: "bar other", style: { width: `${(r.other_median / r.hospital_median) * 100}%` } },
-        h("span", {}, money(r.other_median)))),
-    h("div", { class: "pair-ratio" }, `${times(r.ratio)}×`))));
+  $("#finding-chart").replaceChildren(...rows.map((r) => clickable(
+    h("div", { class: "pair" },
+      h("div", { class: "pair-label" }, r.label, h("span", { class: "muted" }, `vs ${r.compared_with.toLowerCase()}`)),
+      h("div", { class: "pair-bars" },
+        h("div", { class: "bar hospital", style: { width: "100%" } }, h("span", {}, money(r.hospital_median))),
+        h("div", { class: "bar other", style: { width: `${(r.other_median / r.hospital_median) * 100}%` } },
+          h("span", {}, money(r.other_median)))),
+      h("div", { class: "pair-ratio" }, `${times(r.ratio)}×`)),
+    `Look up ${r.label}`,
+    () => onPick(r.code, network))));
 }
 
 function fillProcedures(procedures) {
-  const groups = new Map();
-  for (const p of procedures) {
-    if (!groups.has(p.category)) groups.set(p.category, []);
-    groups.get(p.category).push(p);
-  }
-  $("#procedure").replaceChildren(...[...groups].map(([category, items]) =>
-    h("optgroup", { label: CATEGORY_NAMES[category] ?? category },
-      items.map((p) => h("option", { value: p.code }, p.label)))));
-  $("#procedure").value = EXAMPLE_PROCEDURE;
+  $("#procedure-options").replaceChildren(...procedures.map((p) =>
+    h("option", { value: p.label }, CATEGORY_NAMES[p.category] ?? p.category)));
 }
 
-function rangeRow(m, max) {
+// Accepts an exact label, or any text that matches exactly one procedure.
+function findProcedure(procedures, text) {
+  const wanted = text.trim().toLowerCase();
+  if (!wanted) return null;
+  const exact = procedures.find((p) => p.label.toLowerCase() === wanted);
+  if (exact) return exact;
+  const partial = procedures.filter((p) => p.label.toLowerCase().includes(wanted));
+  return partial.length === 1 ? partial[0] : null;
+}
+
+function rangeRow(m, max, onSelect) {
   const pct = (v) => `${(v / max) * 100}%`;
-  return h("div", { class: "range" },
+  const row = h("div", { class: `range${m.metro === state.area ? " active" : ""}` },
     h("div", { class: "range-label" }, shortMetro(m.metro),
       h("span", { class: "muted" }, `${NUM.format(m.businesses)} providers`)),
-    h("div", { class: "track" },
-      h("div", { class: "span outer", style: { left: pct(m.p10), width: pct(m.p90 - m.p10) } }),
-      h("div", { class: "span inner", style: { left: pct(m.p25), width: pct(m.p75 - m.p25) } }),
-      h("div", { class: "median", style: { left: pct(m.p50) } })),
+    h("div", {
+      class: "track",
+      title: `Low end ${money(m.p10)}, middle half ${money(m.p25)} to ${money(m.p75)}, typical ${money(m.p50)}, high end ${money(m.p90)}`,
+    },
+    h("div", { class: "span outer", style: { left: pct(m.p10), width: pct(m.p90 - m.p10) } }),
+    h("div", { class: "span inner", style: { left: pct(m.p25), width: pct(m.p75 - m.p25) } }),
+    h("div", { class: "median", style: { left: pct(m.p50) } })),
     h("div", { class: "range-values" }, `${money(m.p10)} to ${money(m.p90)}`,
       h("span", { class: "muted" }, `, typical ${money(m.p50)}`)));
+  return onSelect ? clickable(row, `Show networks and price lists for ${shortMetro(m.metro)}`, onSelect) : row;
+}
+
+function renderNetworks(detail, networkNames, onSelect) {
+  const rows = detail.metros.filter((m) => m.metro === state.area).sort((a, b) => a.p50 - b.p50);
+  if (!rows.length) {
+    $("#network-chart").replaceChildren(h("p", { class: "muted" }, "Fewer than 10 providers have prices in this area for any network."));
+    return;
+  }
+  const max = Math.max(...rows.map((r) => r.p50));
+  $("#network-chart").replaceChildren(...rows.map((r, i) => clickable(
+    h("div", { class: `net-row${r.network === state.network ? " active" : ""}` },
+      h("div", { class: "range-label" }, networkNames.get(r.network),
+        h("span", { class: "muted" }, `${NUM.format(r.businesses)} providers`)),
+      h("div", { class: "track" }, h("div", { class: "net-bar", style: { width: `${(r.p50 / max) * 100}%` } })),
+      h("div", { class: "range-values" }, `typical ${money(r.p50)}`,
+        i === 0 && rows.length > 1 ? h("span", { class: "muted" }, ", lowest here") : null)),
+    `Show ${networkNames.get(r.network)} prices`,
+    () => onSelect(r.network))));
 }
 
 function tierItem(t) {
@@ -208,8 +268,8 @@ function tierItem(t) {
   return h("li", {}, h("span", { class: "tier-price" }, money(t.rate)), h("span", { class: "tier-who" }, ...who));
 }
 
-function renderExtremes(detail, network, area) {
-  const list = detail.extremes.filter((e) => e.network === network && e.metro === area);
+function renderExtremes(detail) {
+  const list = detail.extremes.filter((e) => e.network === state.network && e.metro === state.area);
   for (const side of ["lowest", "highest"]) {
     const tiers = list.filter((e) => e.side === side)
       .sort((a, b) => (side === "lowest" ? a.rate - b.rate : b.rate - a.rate));
@@ -219,41 +279,78 @@ function renderExtremes(detail, network, area) {
   }
 }
 
-async function renderProcedure(procedures, networkNames) {
-  const code = $("#procedure").value;
-  const network = $("#network").value;
-  const proc = procedures.find((p) => p.code === code);
+async function renderProcedure(procedures, networkNames, areas) {
+  const proc = procedures.find((p) => p.code === state.code);
+  $("#procedure").value = proc.label;
+  $("#network").value = state.network;
+  $("#area").value = state.area;
+  writeHash();
+
   const professional = proc.compare_class === "professional";
   $("#procedure-note").textContent = professional
     ? "Doctor fees across all providers. Hospitals rarely carry a separate price for this service."
     : NOTES[proc.category] ?? "";
 
-  const detail = await load(`procedure/${code}.json`);
-  const metros = detail.metros.filter((m) => m.network === network);
+  const detail = await load(`procedure/${proc.code}.json`);
+  if (proc.code !== state.code) return;  // a newer selection arrived while this one was loading
+  const rerender = () => renderProcedure(procedures, networkNames, areas).catch(showError);
+  const metros = detail.metros.filter((m) => m.network === state.network);
   const texas = metros.find((m) => m.metro === ALL_TEXAS);
   $("#summary").textContent = texas
-    ? `For ${proc.label} in ${networkNames.get(network)}, most ${professional ? "doctors" : WHO[proc.category] ?? "providers"} in Texas are paid between ${money(texas.p10)} and ${money(texas.p90)}, and the typical price is ${money(texas.p50)}. The highest-priced are paid ${times(texas.spread)} times what the lowest-priced are.`
+    ? `For ${proc.label} in ${networkNames.get(state.network)}, most ${professional ? "doctors" : WHO[proc.category] ?? "providers"} in Texas are paid between ${money(texas.p10)} and ${money(texas.p90)}, and the typical price is ${money(texas.p50)}. The highest-priced are paid ${times(texas.spread)} times what the lowest-priced are.`
     : "";
   if (!metros.length) {
     $("#metro-chart").replaceChildren(h("p", { class: "muted" }, "Not enough prices for this procedure in this network."));
   } else {
     const max = Math.max(...metros.map((m) => m.p90));
-    $("#metro-chart").replaceChildren(...metros.map((m) => rangeRow(m, max)));
+    $("#metro-chart").replaceChildren(...metros.map((m) => rangeRow(m, max,
+      areas.includes(m.metro) ? () => { state.area = m.metro; rerender(); } : null)));
   }
-  renderExtremes(detail, network, $("#area").value);
+  renderNetworks(detail, networkNames, (network) => {
+    state.network = network;
+    rerender();
+    $("#lookup").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  renderExtremes(detail);
+}
+
+function qaCard(item, open) {
+  const verdict = item.passed ? "Correct" : "Incorrect";
+  const tools = item.tools.length ? `looked up with ${item.tools.join(", ")}` : "no lookups needed";
+  const card = h("details", { class: "qa-item" },
+    h("summary", {}, item.question),
+    h("div", { class: "qa-body" },
+      h("p", { class: "qa-a" }, item.answer.replaceAll("**", "")),
+      h("p", { class: "muted small" }, `${verdict}, ${tools}, answered in ${Math.round(item.seconds)} seconds`)));
+  card.open = open;
+  return card;
 }
 
 async function renderQA() {
   const qa = await load("qa.json").catch(() => null);  // written by `pricetx eval`
   if (!qa?.items?.length) return;
-  $("#qa-score").textContent = `The assistant answered ${qa.passed} of ${qa.questions} test questions correctly. `
-    + "Code checks every answer: each number must come from the data and match the published figures. "
+  $("#qa-score").replaceChildren(h("strong", {}, `${qa.passed} of ${qa.questions}`), "test questions answered correctly");
+  $("#qa-note").textContent = "Code checks every answer: each number must come from the data and match the published figures. "
     + "These are saved answers from one run; no AI model runs on this page.";
-  $("#qa-list").replaceChildren(...qa.items.map((item) => h("div", { class: "qa-item" },
-    h("p", { class: "qa-q" }, item.question),
-    h("p", { class: "qa-a" }, item.answer.replaceAll("**", "")),
-    h("p", { class: "muted small" },
-      `${item.passed ? "Correct" : "Incorrect"} · looked up with ${item.tools.join(", ") || "no tools"} · ${Math.round(item.seconds)} seconds`))));
+
+  // One featured question of each kind, then the rest behind a button.
+  const featured = QA_FEATURED_KINDS.map((kind) => qa.items.find((i) => i.kind === kind)).filter(Boolean);
+  const shown = featured.length ? featured : qa.items.slice(0, 5);
+  const rest = qa.items.filter((i) => !shown.includes(i));
+  $("#qa-list").replaceChildren(...shown.map((item, i) => qaCard(item, i === 0)));
+  $("#qa-more").replaceChildren(...rest.map((item) => qaCard(item, false)));
+  if (rest.length) {
+    const toggle = $("#qa-toggle");
+    const label = () => ($("#qa-more").hidden ? `Show all ${qa.items.length} questions` : "Show fewer questions");
+    toggle.textContent = label();
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      $("#qa-more").hidden = !$("#qa-more").hidden;
+      toggle.setAttribute("aria-expanded", String(!$("#qa-more").hidden));
+      toggle.textContent = label();
+    });
+  }
   $("#qa").hidden = false;
 }
 
@@ -264,22 +361,46 @@ async function init() {
   const procedures = allProcedures.filter((p) => p.statewide.length);
   const networks = meta.networks.map((n) => [n.network, n.display_name]);
   const networkNames = new Map(networks);
+  const areas = [ALL_TEXAS, ...meta.metros];
 
   renderExample(findings, networkNames.get(DEFAULT_NETWORK));
   renderStats(meta);
   renderTakeaways(findings, procedures);
   fillSelect($("#finding-network"), networks.filter(([n]) => findings.some((f) => f.network === n)), DEFAULT_NETWORK);
   fillSelect($("#network"), networks, DEFAULT_NETWORK);
-  fillSelect($("#area"), [[ALL_TEXAS, ALL_TEXAS], ...meta.metros.map((m) => [m, shortMetro(m)])], ALL_TEXAS);
+  fillSelect($("#area"), areas.map((a) => [a, a === ALL_TEXAS ? a : shortMetro(a)]), ALL_TEXAS);
   fillProcedures(procedures);
+  readHash(procedures, networkNames, areas);
 
-  const refresh = () => renderProcedure(procedures, networkNames).catch(showError);
-  $("#finding-network").addEventListener("change", (e) => renderFindings(findings, e.target.value));
-  for (const id of ["#procedure", "#network", "#area"]) $(id).addEventListener("change", refresh);
+  const refresh = () => renderProcedure(procedures, networkNames, areas).catch(showError);
+  const search = $("#procedure");
+  const pickTyped = (commit) => {
+    const found = findProcedure(procedures, search.value);
+    if (found && found.code !== state.code) {
+      state.code = found.code;
+      refresh();
+    } else if (commit && !found) {
+      search.value = procedures.find((p) => p.code === state.code).label;  // unclear text: keep the current procedure
+    }
+  };
+  search.addEventListener("focus", () => search.select());
+  search.addEventListener("input", () => pickTyped(false));
+  search.addEventListener("change", () => pickTyped(true));
+  $("#network").addEventListener("change", (e) => { state.network = e.target.value; refresh(); });
+  $("#area").addEventListener("change", (e) => { state.area = e.target.value; refresh(); });
 
-  renderFindings(findings, $("#finding-network").value);
+  const lookUp = (code, network) => {
+    if (!procedures.some((p) => p.code === code)) return;
+    state.code = code;
+    state.network = network;
+    refresh();
+    $("#lookup").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  $("#finding-network").addEventListener("change", (e) => renderFindings(findings, e.target.value, lookUp));
+  renderFindings(findings, $("#finding-network").value, lookUp);
+
   await refresh();
-  const quality = await load("quality.json").catch(() => null);  // optional until hospital_quality has run
+  const quality = await load("quality.json").catch(() => null);  // optional until `pricetx quality` has run
   if (quality) renderQuality(quality);
   await renderQA();
 }

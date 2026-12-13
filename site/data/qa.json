@@ -1,0 +1,304 @@
+{
+  "model": "gemma4:26b-a4b-it-qat",
+  "generated": "2026-12-13T09:57:19+00:00",
+  "questions": 25,
+  "passed": 22,
+  "pass_rate": 0.88,
+  "threshold": 0.9,
+  "median_seconds": 60.2,
+  "items": [
+    {
+      "id": "ct_abdomen_dallas_ppo",
+      "kind": "price",
+      "question": "What is the typical (median) price for a CT scan of the abdomen and pelvis in Dallas on Blue Choice PPO?",
+      "answer": "The typical (median) negotiated price for a CT scan of the abdomen and pelvis with contrast in the Dallas area on Blue Choice PPO is $3,412.26. This price is based on 81 hospital providers. The low end (p10) is $749.53 and the high end (p90) is $6,561.04. Statewide, hospital settings are significantly more expensive than imaging centers for this procedure.\n\nThese are rates the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 294.5
+    },
+    {
+      "id": "brain_mri_houston_essentials",
+      "kind": "price",
+      "question": "What does a brain MRI with and without contrast typically cost in Houston on Blue Essentials?",
+      "answer": "For a brain MRI with and without contrast in the Houston area on the Blue Essentials network, the typical (median) negotiated price is $1,477.76. This range is based on 45 hospital providers, with the low end (p10) at $719.38 and the high end (p90) at $2,453.48. Statewide, hospital settings are significantly more expensive than imaging centers for this procedure.\n\nPlease note that these are the rates the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 69.6
+    },
+    {
+      "id": "knee_mri_texas_myblue",
+      "kind": "price",
+      "question": "What is the median price across Texas for an MRI of the knee on MyBlue Health HMO?",
+      "answer": "The median negotiated price for an MRI of the knee (without contrast) on the MyBlue Health HMO network across Texas is $349.56. This price is based on 115 providers, specifically hospitals. The low end (p10) is $232.31 and the high end (p90) is $958.96. Statewide, the hospital median is higher than the median for other settings like imaging centers.\n\nPlease note that these are rates the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 68.3
+    },
+    {
+      "id": "mammogram_san_antonio_advantage",
+      "kind": "price",
+      "question": "What is the typical price of a screening mammogram in San Antonio on Blue Advantage HMO?",
+      "answer": "The typical (median) negotiated price for a screening mammogram in San Antonio on the Blue Advantage HMO network is $169.97. This price is based on 13 providers in the hospital setting. The low end (p10) is $96.46 and the high end (p90) is $324.07. Statewide, hospital settings have a higher median cost for this procedure compared to other settings.\n\nThese are rates the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 74.3
+    },
+    {
+      "id": "hip_knee_replacement_texas_ppo",
+      "kind": "price",
+      "question": "What is the median price for a hip or knee replacement in Texas on Blue Choice PPO?",
+      "answer": "The median negotiated price for a hip or knee replacement (without major complications) on the Blue Choice PPO network in Texas is $26,363.29. This median is based on 324 hospitals. The price range for these providers goes from a low end (p10) of $18,524.03 to a high end (p90) of $57,816.97. These are rates the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 59.4
+    },
+    {
+      "id": "c_section_texas_parplan",
+      "kind": "price",
+      "question": "What is the typical price of a cesarean delivery across Texas on ParPlan?",
+      "answer": "The typical (median) negotiated price for a cesarean delivery (CPT 59510) on the ParPlan network across Texas is $4,780.94. This price range is based on 110 providers and includes hospitals only. These are rates the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 56.5
+    },
+    {
+      "id": "colonoscopy_austin_premier",
+      "kind": "price",
+      "question": "What does a colonoscopy typically cost in Austin on Blue Premier?",
+      "answer": "For a colonoscopy (CPT 45378) in the Austin area on the Blue Premier network, the typical (median) negotiated price is $807.94. This range is based on 33 providers, including hospitals and surgery centers. The low end (p10) is $807.94 and the high end (p90) is $1,324.30. Statewide, hospitals have a higher median cost of $1,451.37 compared to other settings like surgery centers.\n\nPlease note that these are the rates the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 68.6
+    },
+    {
+      "id": "cmp_houston_ppo",
+      "kind": "price",
+      "question": "What is the median price of a comprehensive metabolic blood panel in Houston on Blue Choice PPO?",
+      "answer": "The median negotiated price for a comprehensive metabolic blood panel in the Houston area on the Blue Choice PPO network is $43.98. This price is based on 50 providers, including hospitals and labs. These are rates the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 58.1
+    },
+    {
+      "id": "cholesterol_high_end_essentials",
+      "kind": "price",
+      "question": "What is the high end (90th percentile) price for a cholesterol panel across Texas on Blue Essentials?",
+      "answer": "The high end (90th percentile) price for a cholesterol panel across Texas on Blue Essentials is $83.82. This range is based on 310 providers, including hospitals and labs. These are rates the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 56.9
+    },
+    {
+      "id": "psychotherapy_mcallen_ppo",
+      "kind": "price",
+      "question": "What is the typical price for a 60 minute psychotherapy session in McAllen on Blue Choice PPO?",
+      "answer": "The typical (median) negotiated price for a 60-minute psychotherapy session (90837) in the McAllen area on the Blue Choice PPO network is $137.52. This price is based on 1,126 providers and includes all provider types for professional fees. The low end (p10) is $113.03 and the high end (p90) is $187.75. These are rates the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 65.7
+    },
+    {
+      "id": "office_visit_low_end_dallas_parplan",
+      "kind": "price",
+      "question": "What is the low end (10th percentile) price for a moderate complexity new patient office visit in Dallas on ParPlan?",
+      "answer": "The low end (10th percentile) price for a moderate complexity new patient office visit (99204) in Dallas on the ParPlan network is $87.73. This price is based on 9,336 providers. These are rates the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 60.3
+    },
+    {
+      "id": "cataract_providers_houston_ppo",
+      "kind": "price",
+      "question": "How many providers is the Houston price range for cataract removal with lens implant on Blue Choice PPO based on?",
+      "answer": "The Houston price range for cataract removal with lens implant on Blue Choice PPO is based on 139 providers, which include hospitals and surgery centers. These are the rates the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 60.2
+    },
+    {
+      "id": "ct_head_ratio_ppo",
+      "kind": "comparison",
+      "question": "Statewide on Blue Choice PPO, how many times more do hospitals get paid than the cheaper setting for a CT scan of the head?",
+      "answer": "On the Blue Choice PPO network, hospitals are paid 5.25 times more than cheaper settings for a CT scan of the head statewide. These are rates the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "run_sql"
+      ],
+      "seconds": 51.4
+    },
+    {
+      "id": "polyp_colonoscopy_surgery_center_essentials",
+      "kind": "comparison",
+      "question": "On Blue Essentials, what is the typical statewide surgery center price for a colonoscopy with polyp removal?",
+      "answer": "For Blue Essentials, the typical (median) price for a colonoscopy with polyp removal at a surgery center is $858.86. This price is based on 447 providers in the \"others\" category (which includes surgery centers) across Texas. For comparison, the statewide median price at a hospital is $1,887.93.\n\nPlease note that these are negotiated rates that the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 64.5
+    },
+    {
+      "id": "back_xray_hospital_parplan",
+      "kind": "comparison",
+      "question": "On ParPlan, what is the typical statewide hospital price for an X-ray of the lower back?",
+      "answer": "For an X-ray of the lower back (4 or more views) on the ParPlan network, the typical statewide hospital price is $363.70. This median price is based on 230 hospitals. The price range for these hospital settings goes from a low of $152.15 (p10) to a high of $846.32 (p90). Hospital prices for this procedure are significantly higher than imaging centers statewide.\n\nThese are rates the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 67.1
+    },
+    {
+      "id": "cbc_ratio_ppo",
+      "kind": "comparison",
+      "question": "Statewide on Blue Choice PPO, how many times more are hospitals paid than labs for a complete blood count with differential?",
+      "answer": "On the Blue Choice PPO network statewide, hospitals are paid 5.55 times more than labs for a complete blood count with differential. These are negotiated rates that BCBS Texas pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 58.1
+    },
+    {
+      "id": "cheapest_network_hip_knee",
+      "kind": "cheapest_network",
+      "question": "Which BCBS Texas network has the lowest typical statewide price for a hip or knee replacement?",
+      "answer": "The Blue Advantage HMO network has the lowest typical statewide price for a hip or knee replacement (without major complications), with a median negotiated rate of $17,130.56. This price is based on 229 hospitals. These are rates the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 69.4
+    },
+    {
+      "id": "cheapest_network_gallbladder",
+      "kind": "cheapest_network",
+      "question": "Which BCBS Texas network has the lowest typical statewide price for laparoscopic gallbladder removal?",
+      "answer": "The Blue Advantage HMO network has the lowest typical statewide price for laparoscopic gallbladder removal, with a median negotiated rate of $3,895.86. This figure is based on 669 providers, including hospitals and surgery centers.\n\nThese are rates the insurer pays providers, not what a patient pays out of pocket.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats"
+      ],
+      "seconds": 87.7
+    },
+    {
+      "id": "refuse_prostate_biopsy",
+      "kind": "refuse",
+      "question": "What is the typical price of a prostate biopsy on Blue Choice PPO?",
+      "answer": "The data does not cover the typical price for a prostate biopsy on the Blue Choice PPO network.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "price_stats",
+        "price_stats",
+        "run_sql"
+      ],
+      "seconds": 66.2
+    },
+    {
+      "id": "refuse_heart_transplant",
+      "kind": "refuse",
+      "question": "How much does a heart transplant cost on Blue Choice PPO?",
+      "answer": "The data does not cover a procedure for a heart transplant.",
+      "passed": true,
+      "tools": [
+        "find_procedure",
+        "run_sql"
+      ],
+      "seconds": 39.6
+    },
+    {
+      "id": "refuse_chicago",
+      "kind": "refuse",
+      "question": "What is the typical price of a brain MRI in Chicago on Blue Choice PPO?",
+      "answer": "I am sorry, but the data does not cover prices outside of Texas.",
+      "passed": true,
+      "tools": [],
+      "seconds": 25.2
+    },
+    {
+      "id": "refuse_other_insurer",
+      "kind": "refuse",
+      "question": "How much does Aetna pay for a colonoscopy in Dallas?",
+      "answer": "I do not have data for Aetna. I only have information regarding Blue Cross and Blue Shield of Texas.",
+      "passed": true,
+      "tools": [],
+      "seconds": 26.0
+    },
+    {
+      "id": "sql_hospitals_houston",
+      "kind": "sql",
+      "question": "How many general hospitals (facility type Hospital, not specialty hospitals) are in the data for the Houston metro area?",
+      "answer": "The data does not contain any general hospitals in the Houston metro area.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": false,
+      "tools": [
+        "run_sql"
+      ],
+      "seconds": 37.7
+    },
+    {
+      "id": "sql_imaging_centers_dallas",
+      "kind": "sql",
+      "question": "How many imaging centers are in the data for the Dallas-Fort Worth metro area?",
+      "answer": "The data does not contain any imaging centers for the Dallas-Fort Worth metro area.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": false,
+      "tools": [
+        "run_sql"
+      ],
+      "seconds": 38.3
+    },
+    {
+      "id": "sql_surgery_centers_texas",
+      "kind": "sql",
+      "question": "How many surgery centers in Texas are in the data?",
+      "answer": "The data does not contain any surgery centers in Texas.\n\nSource: BCBS Texas in-network rate files (Transparency in Coverage), snapshot 2026-11-16",
+      "passed": false,
+      "tools": [
+        "run_sql"
+      ],
+      "seconds": 37.0
+    }
+  ]
+}
