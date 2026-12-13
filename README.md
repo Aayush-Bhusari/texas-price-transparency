@@ -89,6 +89,56 @@ Data traps handled: percentage-based and per-day prices kept separate from dolla
 
 CMS Transparency in Coverage files (BCBS Texas), NPPES national provider registry, Census 2020 ZIP-to-county relationship file, OMB 2023 metro definitions, Medicare Hospital Compare.
 
+## Data and verification
+
+### The findings and how each was checked
+
+| Finding | Evidence | How it was checked |
+|---|---|---|
+| Hospitals are paid several times more than standalone centers for the same procedure | Abdominal CT $1,764 vs $261 (6.8x), brain MRI 4.3x, lower-back X-ray 12.1x, colonoscopy 2.2x (statewide, Blue Choice PPO) | Rerun from the warehouse; same direction as JAMA Health Forum and Mathematica studies |
+| Prices vary widely between hospitals in the same city | Dallas abdominal CT on Blue Choice PPO: $750 to $6,561 across 81 hospitals (8.75x) | Rerun from the warehouse |
+| A higher price does not reliably mean higher quality | 87 rated hospitals: rank correlation 0.29 overall, about 0.1 within a city; 9 of 45 top-rated hospitals paid below typical | Rerun from the warehouse; consistent with RAND and Journal of the American Heart Association studies |
+| Imaging centers are paid near or below Medicare | 99 of 114 imaging centers are paid less than Medicare's 2026 national rate ($300.27) for an abdominal CT | Traced to the raw contracts |
+
+### Verification steps
+
+1. **Every published number against the database.** A read-only script recomputed each figure in this README and on the site from the warehouse. 24 of 24 matched, covering scale, the Dallas CT range, the hospital vs cheaper-setting prices, the star-rating results and the AI score.
+2. **Site against the AI's tools.** All 2,584 price ranges shown on the site match what the assistant's price tool returns.
+3. **Suspicious values traced to source.** The $261 imaging-center CT is below Medicare, so it was checked against the raw contracts: all 114 centers have negotiated, full-scan rates with no partial-scan modifiers. The price is real.
+4. **Outside research.** The size and direction of each finding agree with published studies: hospital colonoscopy facility fees about 55% higher in the same county (JAMA Health Forum, 2023), hospital radiology prices 2 to 6 times Medicare (Johns Hopkins, 2021), and little link between star ratings and price (RAND). The gaps here run larger because they are statewide medians.
+5. **Automated tests.** 82 unit and integration tests, ruff and mypy, run by GitHub Actions on every push.
+
+### Datasets used
+
+| Dataset | Publisher | What it adds |
+|---|---|---|
+| Transparency in Coverage in-network rate files, 6 networks, dated November 16, 2026 | BCBS Texas | Every negotiated price: 24.9 million records, about 10 GB compressed |
+| NPPES national provider registry | CMS | Provider names, addresses and provider types |
+| 2020 ZCTA-to-county relationship file | US Census Bureau | ZIP code to county |
+| 2023 metro area (CBSA) definitions | OMB | County to metro area |
+| Hospital General Information | CMS | Medicare overall star ratings |
+| Hospital Enrollments and Additional NPIs | CMS | Links hospitals' provider IDs to their Medicare IDs |
+
+### Database tables (DuckDB warehouse)
+
+| Table | Rows | Holds |
+|---|---|---|
+| rates (view over Parquet) | 24,898,816 | Every raw price record |
+| group_providers (view) | 38,697,099 | Which providers each price applies to |
+| dim_network | 6 | The 6 BCBS Texas networks |
+| dim_procedure | 74 | The procedures covered, with plain-language labels |
+| dim_business | 52,347 | One row per provider tax ID, with metro and facility type |
+| fact_business_price | 8,854,118 | One price per provider, procedure and network |
+| agg_procedure_metro | 47,375 | Low, typical and high price by metro area (the site's ranges) |
+| agg_procedure_facility | 4,197 | Typical price by facility type |
+| agg_hospital_vs_alternative | 230 | Hospital vs cheaper-setting comparisons |
+| contract_mix | 1,736 | Contract types behind each procedure's prices |
+| dim_hospital_quality | 5,435 | Medicare star ratings for every US hospital |
+| bridge_npi_ccn, bridge_tin_ccn | 11,912 and 785 | Links between prices and rated hospitals |
+| business_quality, hospital_price_index, hospital_value | 519, 362 and 148 | Price index and rating per hospital |
+
+The raw files and the warehouse are not committed (about 10 GB). The pipeline rebuilds them from the public sources.
+
 ## Skills this project uses
 
 - **Data engineering:** streaming roughly 35 to 40 GB of JSON with around 300 MB of memory, Parquet files, a DuckDB warehouse, and builds that give the same result every time.
