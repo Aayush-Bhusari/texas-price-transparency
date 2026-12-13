@@ -1,4 +1,6 @@
-"""Unit tests for the pure helpers: code normalisation, code list loading and rank correlation."""
+"""Unit tests for the pure helpers: code normalisation, code list loading, price rows and rank correlation."""
+
+import pytest
 
 from pricetx.codes import load_codes, norm
 from pricetx.extract import price_row
@@ -50,3 +52,17 @@ def test_spearman_ci_contains_estimate():
     result = spearman([1, 2, 3, 4, 5, 6, 7, 8], [2, 1, 4, 3, 6, 5, 8, 7])
     lo, hi = result["ci95"]
     assert lo <= result["rho"] <= hi
+
+
+def test_spearman_too_few_points_returns_none():
+    assert spearman([1, 2, 3], [3, 2, 1]) == {"n": 3, "rho": None, "ci95": None}
+    assert spearman([], []) == {"n": 0, "rho": None, "ci95": None}
+
+
+def test_spearman_constant_input_returns_none():
+    assert spearman([4, 4, 4, 4, 4], [1, 2, 3, 4, 5])["rho"] is None
+
+
+def test_spearman_rejects_mismatched_lengths():
+    with pytest.raises(ValueError):
+        spearman([1, 2, 3, 4], [1, 2, 3])

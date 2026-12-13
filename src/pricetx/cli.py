@@ -32,6 +32,7 @@ def _parser() -> argparse.ArgumentParser:
     sub.add_parser("warehouse", help="build the DuckDB warehouse and run its checks")
     sub.add_parser("quality", help="hospital price vs Medicare star rating analysis")
     sub.add_parser("export", help="export JSON files for the website")
+    sub.add_parser("audit", help="flag misleading price ranges (ties, thin data, extreme spread)")
     return parser
 
 
@@ -62,8 +63,7 @@ def main(argv: list[str] | None = None) -> None:
     elif args.command == "warehouse":
         from pricetx import warehouse
 
-        result = warehouse.build(paths)
-        print(json.dumps(result, indent=2))
+        print(json.dumps(warehouse.build(paths), indent=2))
         print(warehouse.headline(paths))
         return
     elif args.command == "quality":
@@ -76,6 +76,10 @@ def main(argv: list[str] | None = None) -> None:
         from pricetx import export
 
         result = export.export(paths)
+    elif args.command == "audit":
+        from pricetx import audit
+
+        result = audit.audit(paths)
     print(json.dumps(result, indent=2))
 
 
