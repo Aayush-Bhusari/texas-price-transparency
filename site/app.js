@@ -244,12 +244,16 @@ async function renderProcedure(procedures, networkNames) {
 }
 
 async function renderQA() {
-  const qa = await load("qa.json").catch(() => null);  // optional until the agent step exists
-  if (!qa?.length) return;
-  $("#qa-list").replaceChildren(...qa.map((item) => h("div", { class: "qa-item" },
+  const qa = await load("qa.json").catch(() => null);  // written by `pricetx eval`
+  if (!qa?.items?.length) return;
+  $("#qa-score").textContent = `The assistant answered ${qa.passed} of ${qa.questions} test questions correctly. `
+    + "Code checks every answer: each number must come from the data and match the published figures. "
+    + "These are saved answers from one run; no AI model runs on this page.";
+  $("#qa-list").replaceChildren(...qa.items.map((item) => h("div", { class: "qa-item" },
     h("p", { class: "qa-q" }, item.question),
-    h("p", {}, item.answer),
-    item.tool_calls ? h("p", { class: "muted small" }, `Answered with ${item.tool_calls} tool call(s)`) : null)));
+    h("p", { class: "qa-a" }, item.answer.replaceAll("**", "")),
+    h("p", { class: "muted small" },
+      `${item.passed ? "Correct" : "Incorrect"} · looked up with ${item.tools.join(", ") || "no tools"} · ${Math.round(item.seconds)} seconds`))));
   $("#qa").hidden = false;
 }
 

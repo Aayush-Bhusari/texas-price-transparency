@@ -127,3 +127,4 @@ select:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   .pair, .range, .star-row { grid-template-columns: 1fr; gap: 6px; }
   .pair-ratio { text-align: left; }
 }
+.qa-a { white-space: pre-line; }
