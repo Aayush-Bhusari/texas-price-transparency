@@ -2,7 +2,7 @@
 
 **Live site:** https://aayush-bhusari.github.io/texas-price-transparency/
 
-Since 2022, a federal rule requires every US health insurer to publish the prices it has negotiated with every doctor and hospital. The files are public, but they are huge and nearly unreadable. This project takes the files for **Blue Cross Blue Shield of Texas**, the state's largest insurer, turns them into plain numbers for 74 common procedures, and asks one question: **does the same procedure cost the same everywhere?** It doesn't, by a lot.
+Since 2022, a federal rule requires most US health insurers and group health plans to publish the prices they have negotiated with every doctor and hospital. The files are public, but they are huge and nearly unreadable. This project takes the files for **Blue Cross Blue Shield of Texas**, the state's largest insurer, turns them into plain numbers for 74 common procedures, and asks one question: **does the same procedure cost the same everywhere?** It doesn't, by a lot.
 
 ## What I found
 
@@ -16,6 +16,8 @@ Since 2022, a federal rule requires every US health insurer to publish the price
 | MRI of brain | $1,898 | $446 (imaging center) | 4.3x |
 | Colonoscopy | $1,964 | $877 (surgery center) | 2.2x |
 
+Gaps are statewide medians, so they run larger than same-county studies (about 55% for colonoscopy). For the same abdominal CT, 87% of imaging centers are paid less than Medicare's national rate.
+
 - **A higher price does not reliably buy higher quality.** I matched 87 hospitals to their Medicare star ratings. Higher-rated hospitals are somewhat more expensive on average, but the link is weak, and within the same city it is close to zero. 9 of the 45 top-rated hospitals are paid **below** the typical price.
 
 ## Your questions, answered simply
@@ -24,7 +26,7 @@ Since 2022, a federal rule requires every US health insurer to publish the price
 Partly. The bigger finding is the gap **between hospitals**: the same CT scan in the same city on the same plan ranges from $750 to $6,561. That is not explained by hospital vs. clinic.
 
 **Does cheaper mean worse care?**
-Not in this data. Expensive hospitals are only slightly more likely to be highly rated, and within a single city the price says almost nothing about the rating. Several 5-star hospitals are among the cheaper ones.
+Not in this data. Expensive hospitals are only slightly more likely to be highly rated, and within a single city the price says almost nothing about the rating. Three 5-star hospitals are among the cheaper ones.
 
 **Is this legal? Why is it public?**
 Yes. Prices are negotiated privately between insurers and providers, and large hospital systems have more bargaining power. The federal Transparency in Coverage rule (2022) forced insurers to publish these prices so patients, employers and researchers can compare them. The files exist; almost nobody can read them. This project closes that gap.
@@ -36,7 +38,7 @@ These are the amounts the **insurer** pays, not your out-of-pocket bill. They st
 For a planned, non-emergency procedure (an MRI, a colonoscopy, lab work), ask your doctor whether an imaging center, surgery center or independent lab is an option, and use your insurer's cost estimator before booking. The difference can be thousands of dollars.
 
 **Is this real data or a toy dataset?**
-Real. About **10 GB compressed (about 36 GB of raw JSON)** from BCBS Texas's public files, dated November 16, 2026: **24.9 million price records** across 6 networks, about **52,000 providers** and **415 hospitals**, joined with the national provider registry, Census metro areas and Medicare hospital ratings. Every finding uses this real data.
+Real. About **10 GB compressed (roughly 35 to 40 GB of raw JSON)** from BCBS Texas's public files, dated November 16, 2026: **24.9 million price records** across 6 networks, about **52,000 providers** and **415 hospitals**, joined with the national provider registry, Census metro areas and Medicare hospital ratings. Every finding uses this real data.
 
 **Can the AI assistant make things up?**
 It is built so it cannot get away with it. The assistant (Google's open Gemma model, running on my own server) can only look things up through three tools. Code then checks that **every number in its answer appears in the data it looked up**; if not, it must rewrite, and a second failure marks the answer wrong. It is tested on 25 questions whose correct answers come straight from the published numbers (the bar is 23 of 25). It scored **22 of 25** on the first full run. All 3 misses had one cause (the model guessed database labels such as 'Houston' instead of the full metro name), which is now fixed: the 3 questions pass on rerun. No AI runs on the website.
@@ -89,7 +91,7 @@ CMS Transparency in Coverage files (BCBS Texas), NPPES national provider registr
 
 ## Skills this project uses
 
-- **Data engineering:** streaming about 36 GB of JSON with around 300 MB of memory, Parquet files, a DuckDB warehouse, and builds that give the same result every time.
+- **Data engineering:** streaming roughly 35 to 40 GB of JSON with around 300 MB of memory, Parquet files, a DuckDB warehouse, and builds that give the same result every time.
 - **Data cleaning:** spotting and fixing messy real-world data (fake fee-list prices, person names in place of business names, hospitals under several tax IDs).
 - **Statistics:** percentiles, a hospital price index, and rank correlation with confidence intervals.
 - **AI agents:** a language model that decides which tool to call (procedure search, price lookup, read-only SQL), checks its own answers against the data, rewrites when a number is not supported, and is scored on a 25-question test.
