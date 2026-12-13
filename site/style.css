@@ -71,6 +71,7 @@ input:focus-visible, select:focus-visible, .button:focus-visible, .clickable:foc
 #procedure-list [role="option"] .muted { font-size: 0.8rem; white-space: nowrap; }
 #procedure-list [aria-selected="true"], #procedure-list [role="option"]:hover { background: var(--hover); }
 .list-heading, .list-empty { padding: 8px 10px 4px; font-size: 0.8rem; color: var(--muted); }
+.list-heading { position: sticky; top: -6px; background: var(--bg); padding-top: 10px; }
 
 /* ---- the answer ------------------------------------------------------------------------- */
 .answer h2 { margin: 72px 0 4px; font-size: 1.15rem; font-weight: 500; color: var(--muted); }

@@ -54,6 +54,12 @@ const EVERYDAY_WORDS = {
   99243: "doctor appointment", 99244: "doctor appointment",
 };
 
+// Order and names of the groups when browsing every procedure.
+const GROUPS = [
+  ["visit", "Office visits"], ["lab", "Lab tests"], ["imaging", "Imaging"], ["surgery", "Procedures and surgery"],
+  ["maternity", "Pregnancy and delivery"], ["therapy", "Therapy"], ["inpatient", "Hospital stays"],
+];
+
 const WHO = {
   imaging: "hospitals", inpatient: "hospitals", maternity: "hospitals",
   lab: "hospitals and labs", surgery: "hospitals and surgery centers",
@@ -182,25 +188,35 @@ function setupSearch(procedures, onPick) {
     input.blur();  // done typing: closes the phone keyboard, and the next click starts a fresh search
     if (p.code !== state.code) onPick(p.code);
   };
+  // Nothing typed yet: popular searches first, then every procedure grouped by type, so people can browse.
+  const browseGroups = () => [
+    ["Popular searches", popular],
+    ...GROUPS
+      .map(([cat, name]) => [name, procedures.filter((p) => p.category === cat && !popular.includes(p))])
+      .filter(([, items]) => items.length),
+  ];
   const open = () => {
     const typed = input.value.trim();
-    const showingCurrent = typed === current()?.label;
-    const found = typed && !showingCurrent ? search(index, typed) : popular;
-    options = found;
-    list.replaceChildren(
-      ...(typed && !showingCurrent ? [] : [h("li", { class: "list-heading", role: "presentation" }, "Popular searches")]),
-      ...(found.length
-        ? found.map((p, i) => {
-          const li = h("li", { id: `option-${i}`, role: "option", "aria-selected": "false" },
-            h("span", {}, p.label), h("span", { class: "muted" }, CATEGORY_NAMES[p.category] ?? ""));
-          li.addEventListener("mousedown", (e) => { e.preventDefault(); choose(p); });
-          return li;
-        })
-        : [h("li", { class: "list-empty", role: "presentation" }, "No match. Try a simpler word, like MRI, blood or visit.")]),
-    );
+    const browsing = !typed || typed === current()?.label;
+    const groups = browsing ? browseGroups() : [[null, search(index, typed)]];
+    options = groups.flatMap(([, items]) => items);
+    let i = 0;
+    const optionItem = (p) => {
+      const li = h("li", { id: `option-${i++}`, role: "option", "aria-selected": "false" },
+        h("span", {}, p.label), browsing ? null : h("span", { class: "muted" }, CATEGORY_NAMES[p.category] ?? ""));
+      li.addEventListener("mousedown", (e) => { e.preventDefault(); choose(p); });
+      return li;
+    };
+    list.replaceChildren(...(options.length
+      ? groups.flatMap(([name, items]) => [
+        name ? h("li", { class: "list-heading", role: "presentation" }, name) : null,
+        ...items.map(optionItem),
+      ]).filter(Boolean)
+      : [h("li", { class: "list-empty", role: "presentation" }, "No match. Try a simpler word, like MRI, blood or visit.")]));
     list.hidden = false;
+    list.scrollTop = 0;
     input.setAttribute("aria-expanded", "true");
-    highlight(found.length ? 0 : -1);
+    highlight(options.length ? 0 : -1);
   };
 
   input.addEventListener("focus", () => { input.select(); open(); });
