@@ -4,6 +4,7 @@ Run directly to (re)write golden.json from the current data:
     python tests/characterization/golden_metrics.py
 Only rewrite it deliberately, when a result is meant to change.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -45,8 +46,10 @@ def compute() -> dict:
     def one(sql: str):
         return con.execute(sql).fetchone()[0]
 
-    manifests = [json.loads(p.read_text())
-                 for p in sorted((ROOT / "data" / "extracted").glob("network=*/snapshot=????-??-??/manifest.json"))]
+    manifests = [
+        json.loads(p.read_text())
+        for p in sorted((ROOT / "data" / "extracted").glob("network=*/snapshot=????-??-??/manifest.json"))
+    ]
     quality = json.loads(QUALITY.read_text())
     ct = con.execute("""SELECT hospital_median, other_median FROM agg_hospital_vs_alternative
                         WHERE network = 'blue_choice_ppo' AND code = '74177'""").fetchone()
