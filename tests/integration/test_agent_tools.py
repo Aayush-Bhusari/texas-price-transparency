@@ -92,3 +92,16 @@ def test_specs_describe_every_table_with_columns(tb):
     specs = tb.specs()
     assert [s["function"]["name"] for s in specs] == ["find_procedure", "price_stats", "run_sql"]
     assert "()" not in specs[2]["function"]["description"]
+
+
+def test_empty_sql_result_explains_the_exact_values(tb):
+    result = tb.run_sql("SELECT count(*) FROM dim_business WHERE metro = 'Houston' AND facility_type = 'Hospital'")
+    assert result["rows"] == [[0]]
+    assert "Houston-Pasadena-The Woodlands, TX" in result["note"]
+    assert "Surgery center" in result["note"]
+
+
+def test_sql_tool_description_lists_the_real_facility_types(tb):
+    description = tb.specs()[2]["function"]["description"]
+    assert all(t in description for t in tb.facility_types)
+    assert "Imaging center" in tb.facility_types

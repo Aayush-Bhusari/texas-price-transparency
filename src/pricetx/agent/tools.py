@@ -112,6 +112,12 @@ class Toolbox:
         self.source = "BCBS Texas in-network rate files (Transparency in Coverage), snapshot " + ", ".join(
             s for (s,) in snapshots.fetchall()
         )
+        self.facility_types = [
+            t
+            for (t,) in self.con.execute(
+                "SELECT DISTINCT facility_type FROM dim_business WHERE facility_type IS NOT NULL ORDER BY 1"
+            ).fetchall()
+        ]
         self._stats_cache: dict[str, list[dict[str, Any]]] = {}
         self._handlers: dict[str, Callable[..., dict[str, Any]]] = {
             "find_procedure": self.find_procedure,
@@ -211,12 +217,15 @@ class Toolbox:
             raise ToolError(f"query failed: {exc}") from exc
         finally:
             timer.cancel()
-        return {
+        result: dict[str, Any] = {
             "columns": columns,
             "rows": [[_json_safe(v) for v in r] for r in fetched[:MAX_ROWS]],
             "truncated": len(fetched) > MAX_ROWS,
             "source": self.source,
         }
+        if not fetched or fetched == [(0,)]:
+            result["note"] = "Nothing matched. " + self._value_hint()
+        return result
 
     # ---- specs for the model --------------------------------------------------------------
 
@@ -264,13 +273,25 @@ class Toolbox:
                 "run_sql",
                 "Run one read-only DuckDB SELECT (max 50 rows) when the other tools cannot answer. "
                 "fact_business_price has one rate per business (tin_value) per procedure and network; it does not "
-                "apply the website's rules, so prefer price_stats for price ranges. Tables: " + "; ".join(tables),
+                "apply the website's rules, so prefer price_stats for price ranges. "
+                + self._value_hint()
+                + " Tables: "
+                + "; ".join(tables),
                 {"sql": {"type": "string", "description": "a single SELECT or WITH query"}},
                 ["sql"],
             ),
         ]
 
     # ---- helpers --------------------------------------------------------------------------
+
+    def _value_hint(self) -> str:
+        """Exact text values the model cannot guess; empty results usually mean a guessed value."""
+        return (
+            "Text values must match exactly, including case. "
+            f"facility_type is one of: {', '.join(self.facility_types)}. "
+            "metro holds full Census names such as 'Houston-Pasadena-The Woodlands, TX', so match a city with "
+            "metro ILIKE '%houston%'. state is a two-letter code such as 'TX'."
+        )
 
     @staticmethod
     def _public(p: Mapping[str, Any]) -> dict[str, Any]:
