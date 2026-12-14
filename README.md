@@ -46,6 +46,24 @@ It is built so it cannot get away with it. The assistant (Google's open Gemma mo
 **Was any made-up data used?**
 None in the findings. Some automated tests use small hand-written stand-ins (for example, a scripted fake AI reply that checks the code handles it correctly). Each of those files says so at the top.
 
+**Would counting other kinds of contracts change this?**
+No. A few contracts pay by the day, or as a percent of the hospital's own list price, so they can't be compared as dollar amounts and are left out. They are less than 1% of all prices. In Dallas, the 81 hospitals with dollar prices already range from $750 to $6,561 for the same CT scan, and adding more hospitals can't make those prices equal.
+
+**What will I actually pay?**
+The prices here are the total the insurer allows: its share plus yours. Your share depends on your plan. For a CT scan ($1,764 at a typical hospital vs $261 at an imaging center):
+- Before you meet your deductible: up to the full price.
+- After it, with 20% coinsurance: about $353 vs $52.
+- With a flat copay: your plan's copay.
+- After your out-of-pocket maximum: nothing.
+
+Hospitals usually send a second, smaller bill from the doctor who reads the scan. In network, no one can bill you more than your share.
+
+**I'm not a member of this insurer. Is this useful to me?**
+The exact prices only apply to this insurer's members. Other insurers negotiate their own, and uninsured patients pay cash prices. The pattern holds widely, though: national studies across many insurers find the same large hospital markups and the same weak link between price and quality. Check your own insurer's cost estimator. If you are uninsured, ask for the cash price and a written good-faith estimate, which federal law lets you request.
+
+**Can a clinic charge hospital prices?**
+Yes. Some clinics are owned by hospitals and bill as part of the hospital. Before booking, ask: "Do you bill as a hospital or as an independent center?"
+
 ## How it works
 
     BCBS Texas public files (about 10 GB compressed)
