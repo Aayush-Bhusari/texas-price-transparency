@@ -84,6 +84,8 @@ Data traps handled: percentage-based and per-day prices kept separate from dolla
 - Medicare star ratings are one view of quality.
 - Procedure descriptions are my own plain-English labels (the official descriptions are copyrighted).
 - Prostate biopsy (55700) had no prices in any network.
+- **Some contracts are left out on purpose.** A few contracts pay a hospital by the day, or as a percent of its own list price, instead of a set dollar amount. These can't be compared fairly, so they are not included. Hospital-stay prices only cover hospitals paid a set amount.
+- **One price per hospital.** A few hospitals have more than one price for the same procedure. In those cases one typical price is used, so no hospital counts twice.
 
 ## Sources
 
@@ -119,7 +121,9 @@ CMS Transparency in Coverage files (BCBS Texas), NPPES national provider registr
 | Hospital General Information | CMS | Medicare overall star ratings |
 | Hospital Enrollments and Additional NPIs | CMS | Links hospitals' provider IDs to their Medicare IDs |
 
-### Database tables (DuckDB warehouse)
+<details>
+<summary>Database tables, for technical readers</summary>
+
 
 | Table | Rows | Holds |
 |---|---|---|
@@ -138,6 +142,8 @@ CMS Transparency in Coverage files (BCBS Texas), NPPES national provider registr
 | business_quality, hospital_price_index, hospital_value | 519, 362 and 148 | Price index and rating per hospital |
 
 The raw files and the warehouse are not committed (about 10 GB). The pipeline rebuilds them from the public sources.
+
+</details>
 
 ## Skills this project uses
 
