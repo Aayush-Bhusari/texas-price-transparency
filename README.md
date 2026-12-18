@@ -1,6 +1,6 @@
 # What hospitals really get paid in Texas
 
-**Live site:** https://aayush-bhusari.github.io/texas-price-transparency/
+**Live site:** https://aayush-bhusari.github.io/price-transparency-platform/
 
 Since 2022, a federal rule requires most US health insurers and group health plans to publish the prices they have negotiated with every doctor and hospital. The files are public, but they are huge and nearly unreadable. This project takes the files for **Blue Cross Blue Shield of Texas**, the state's largest insurer, turns them into plain numbers for 74 common procedures, and asks one question: **does the same procedure cost the same everywhere?** It doesn't, by a lot.
 
